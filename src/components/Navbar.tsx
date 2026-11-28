@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Menu, X, ArrowRight, MessageSquare } from 'lucide-react';
 import { ThemeToggle } from './ThemeToggle';
+import { TechSutraLogo } from './TechSutraLogo';
 
 export const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
@@ -34,29 +35,14 @@ export const Navbar = () => {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
-          {/* Brand Logo: TECH SUTRA with TS Monogram */}
+          
+          {/* Brand Logo: Cool TECH SUTRA Custom Vector Emblem */}
           <a
             href="#"
-            className="flex items-center gap-3 group focus:outline-none"
+            className="group focus:outline-none"
             aria-label="TECH SUTRA Homepage"
           >
-            <div className="relative flex items-center justify-center w-9 h-9 rounded-lg bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700/80 group-hover:border-electric-500/80 transition-colors shadow-inner">
-              <span className="font-mono text-sm font-bold text-electric-600 dark:text-electric-400 group-hover:scale-105 transition-transform tracking-wider">
-                TS
-              </span>
-              <span className="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-            </div>
-            <div className="flex flex-col">
-              <span className="font-extrabold tracking-tight text-zinc-900 dark:text-white flex items-center gap-1.5 text-base sm:text-lg">
-                TECH SUTRA
-                <span className="text-[10px] uppercase font-mono px-1.5 py-0.5 rounded bg-zinc-200/80 dark:bg-zinc-800/80 text-electric-700 dark:text-electric-400 border border-zinc-300 dark:border-zinc-700/50">
-                  STUDIO
-                </span>
-              </span>
-              <span className="text-[9px] font-mono text-zinc-500 -mt-0.5 tracking-wider hidden sm:block uppercase">
-                AI &amp; Full-Stack Systems
-              </span>
-            </div>
+            <TechSutraLogo size={38} showText={true} />
           </a>
 
           {/* Desktop Navigation Links */}

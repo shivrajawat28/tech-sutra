@@ -1,5 +1,6 @@
 import { ArrowUp } from 'lucide-react';
 import { GithubIcon } from './SocialIcons';
+import { TechSutraLogo } from './TechSutraLogo';
 
 export const Footer = () => {
   const scrollToTop = () => {
@@ -11,15 +12,10 @@ export const Footer = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-12 border-b border-zinc-200 dark:border-zinc-900">
           
-          {/* Brand & Tagline: TECH SUTRA */}
+          {/* Brand & Tagline: TECH SUTRA with Emblem */}
           <div className="max-w-md">
-            <div className="flex items-center gap-2.5 mb-3">
-              <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-zinc-200 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-800">
-                <span className="font-mono text-xs font-bold text-sky-600 dark:text-electric-400">TS</span>
-              </div>
-              <span className="font-extrabold tracking-tight text-zinc-900 dark:text-white text-base">
-                TECH SUTRA <span className="text-zinc-400 dark:text-zinc-600 font-normal">|</span> STUDIO
-              </span>
+            <div className="mb-3">
+              <TechSutraLogo size={32} showText={true} />
             </div>
             <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed font-sans">
               "Engineering intelligent systems that scale." High-velocity Agentic AI workflows, custom AI chatbots, machine learning models, and production-grade full-stack web applications.
