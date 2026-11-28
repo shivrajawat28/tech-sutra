@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { useTheme } from '../context/ThemeContext';
 
 interface Particle {
   x: number;
@@ -7,12 +8,11 @@ interface Particle {
   vy: number;
   radius: number;
   color: string;
-  baseX: number;
-  baseY: number;
 }
 
 export const HeroParticleCanvas = () => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const { resolvedTheme } = useTheme();
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -53,10 +53,15 @@ export const HeroParticleCanvas = () => {
     window.addEventListener('mousemove', handleMouseMove);
     document.addEventListener('mouseleave', handleMouseLeave);
 
-    // Particle network configuration
+    const isDark = resolvedTheme === 'dark';
+    
+    // Adaptive color palette
+    const colors = isDark 
+      ? ['#38BDF8', '#0EA5E9', '#10B981', '#34D399'] 
+      : ['#0284C7', '#0369A1', '#059669', '#10B981'];
+
     const particleCount = Math.min(Math.floor((width * height) / 12000), 75);
     const particles: Particle[] = [];
-    const colors = ['#38BDF8', '#0EA5E9', '#10B981', '#34D399'];
 
     for (let i = 0; i < particleCount; i++) {
       const x = Math.random() * width;
@@ -64,8 +69,6 @@ export const HeroParticleCanvas = () => {
       particles.push({
         x,
         y,
-        baseX: x,
-        baseY: y,
         vx: (Math.random() - 0.5) * 0.7,
         vy: (Math.random() - 0.5) * 0.7,
         radius: Math.random() * 2 + 1.2,
@@ -76,7 +79,6 @@ export const HeroParticleCanvas = () => {
     const draw = () => {
       ctx.clearRect(0, 0, width, height);
 
-      // Connect particles within distance
       const maxDistance = 120;
       for (let i = 0; i < particles.length; i++) {
         for (let j = i + 1; j < particles.length; j++) {
@@ -85,30 +87,27 @@ export const HeroParticleCanvas = () => {
           const dist = Math.sqrt(dx * dx + dy * dy);
 
           if (dist < maxDistance) {
-            const alpha = (1 - dist / maxDistance) * 0.35;
+            const alpha = (1 - dist / maxDistance) * (isDark ? 0.35 : 0.22);
             ctx.beginPath();
             ctx.moveTo(particles[i].x, particles[i].y);
             ctx.lineTo(particles[j].x, particles[j].y);
-            ctx.strokeStyle = `rgba(56, 189, 248, ${alpha})`;
+            ctx.strokeStyle = isDark
+              ? `rgba(56, 189, 248, ${alpha})`
+              : `rgba(2, 132, 199, ${alpha})`;
             ctx.lineWidth = 0.85;
             ctx.stroke();
           }
         }
       }
 
-      // Update & draw particles
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
-
-        // Move
         p.x += p.vx;
         p.y += p.vy;
 
-        // Bounce on boundaries
         if (p.x < 0 || p.x > width) p.vx *= -1;
         if (p.y < 0 || p.y > height) p.vy *= -1;
 
-        // Mouse interaction
         const dx = mouse.x - p.x;
         const dy = mouse.y - p.y;
         const dist = Math.sqrt(dx * dx + dy * dy);
@@ -119,21 +118,26 @@ export const HeroParticleCanvas = () => {
           p.x -= Math.cos(angle) * force * 2.5;
           p.y -= Math.sin(angle) * force * 2.5;
 
-          // Connect to cursor
           ctx.beginPath();
           ctx.moveTo(p.x, p.y);
           ctx.lineTo(mouse.x, mouse.y);
-          ctx.strokeStyle = `rgba(16, 185, 129, ${(1 - dist / mouse.radius) * 0.45})`;
+          ctx.strokeStyle = isDark
+            ? `rgba(16, 185, 129, ${(1 - dist / mouse.radius) * 0.45})`
+            : `rgba(5, 150, 105, ${(1 - dist / mouse.radius) * 0.35})`;
           ctx.lineWidth = 1;
           ctx.stroke();
         }
 
-        // Draw particle node
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
         ctx.fillStyle = p.color;
-        ctx.shadowColor = p.color;
-        ctx.shadowBlur = 8;
+        if (isDark) {
+          ctx.shadowColor = p.color;
+          ctx.shadowBlur = 8;
+        } else {
+          ctx.shadowColor = 'transparent';
+          ctx.shadowBlur = 0;
+        }
         ctx.fill();
         ctx.shadowBlur = 0;
       }
@@ -149,12 +153,12 @@ export const HeroParticleCanvas = () => {
       document.removeEventListener('mouseleave', handleMouseLeave);
       cancelAnimationFrame(animationFrameId);
     };
-  }, []);
+  }, [resolvedTheme]);
 
   return (
     <canvas
       ref={canvasRef}
-      className="absolute inset-0 pointer-events-none w-full h-full z-0 opacity-80"
+      className="absolute inset-0 pointer-events-none w-full h-full z-0 opacity-80 transition-opacity"
     />
   );
 };
